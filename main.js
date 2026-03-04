@@ -9,6 +9,9 @@ document.addEventListener('DOMContentLoaded', function(){
 
     fetch('https://api.github.com/users/The-Bea')
         .then(function(res) {
+            if(!res.ok) {
+                throw new Error("Usuário não encontrado no GitHub")
+            }
             return res.json();
         })
         .then(function(json) {
@@ -16,8 +19,12 @@ document.addEventListener('DOMContentLoaded', function(){
             usernameElement.innerText = json.login;
             avatarElement.innerText = json.avatar_url;
             followingElement.innerText = json.following; 
-            followersElement.innerText = json.follows;
+            followersElement.innerText = json.followers;
             repositorioElement.innerText = json.public_repos;
             linkElement.href = json.html_url;
             })
+
+        .catch(function(erro) {
+        alert("Ops! Não conseguimos carregar os dados do GitHub. Verifique sua conexão.");
+    });
     })
